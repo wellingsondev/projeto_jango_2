@@ -5,14 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>meuprojetodjango</title>
 </head>
-<body>
+<body style="background-color: black; color: white;">
     <h1>Pessoas cadastradas</h1>
-    <ul>
-    {% for pessoa in pessoas %}
-        <li>{{ pessoa.nome }}</li>
-        <li>{{ pessoa.email }}</li>
-    {% endfor %}
-    </ul>
-    <a href="{% url 'criar_pessoa' %}">Criar Pessoa</a>
+    <table border="1" style="max-width: 100%; width: 50%; border-collapse: collapse; text-align: left; margin-bottom: 20px; text-align: center;">
+
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Email</th>            
+            <th>Telefone</th>
+            <th colspan="2" >Ações</th>
+        </tr>
+        {% for pessoa in pessoas %}
+        <tr>
+            <td>{{ pessoa.id }}</td>
+            <td>{{ pessoa.nome }}</td>
+            <td>{{ pessoa.email }}</td>
+            <td>{{ pessoa.telefone}}</td>
+            <td><a style="text-decoration: none; color: blue; " href="{% url 'atualizar_pessoa' pessoa.id %}">Editar</a></td>
+            <td><a style="text-decoration: none; color: red;" href="{% url 'deletar_pessoa' pessoa.id %}">Excluir</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a style= "padding: 10px; background-color: blue; color: white; text-decoration: none; " href="{% url 'criar_pessoa' %}">Criar Pessoa</a>
 </body>
 </html>

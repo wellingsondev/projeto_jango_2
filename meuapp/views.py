@@ -16,4 +16,23 @@ def criar_pessoa(request):
     else:
         form = PessoaForm()
     return render(request, 'meuapp/form.html', {'form': form})
-# Create your views here.
+
+def atualizar_pessoa(request,pk):
+
+    pessoa = Pessoa.objects.get(pk=pk)
+    if request.method == "POST":
+        form = PessoaForm(request.POST, instance = pessoa)
+        if form.is_valid():
+            form.save()
+            return redirect('listar_pessoas')
+    else:
+        form = PessoaForm(instance = pessoa)
+    return render(request, 'meuapp/form.html', {'form': form})
+
+def deletar_pessoa(request, pk):
+    pessoa = Pessoa.objects.get(pk = pk)
+    if request.method == "POST":
+        pessoa.delete()
+        return redirect('listar_pessoas')
+    return render(request, 'meuapp/confirm_delete.html', {'pessoa': pessoa})
+    
