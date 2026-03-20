@@ -1,0 +1,72 @@
+comandos 
+criar a venv venv
+python -m venv venv
+
+entrar na venv
+\venv\Scripts\Activate
+
+pip install django     
+
+puthon -m pip install django
+django-admin startproject meuprojeto.
+
+python manage.py runserver (quando vai colocar o sistema para rodar usar)    
+
+python manage.py startapp meuapp 
+
+pip instail requerementes.txt (verificar antes de usa
+
+
+para iniciar o meuapp e ver o endereço que ele esta localizado
+python .\manage.py runserver 
+
+para criar o modelo (no caso foi criado a models. Pessoa)
+
+python .\manage.py makemigrations  
+
+python .\manage.py migrate
+
+
+	
+
+ python .\manage.py shell 
+
+pip install requests
+pip freeze > requeriments.txt (para inserir o arquivo .txt requeriments)
+
+from meuapp.models import Pessoa
+
+p1 = Pessoa(nome = "well", idade = 20, email = "weqwe@email.com")
+
+ python manage.py createsuperuser
+
+guia para fazer para app funcionar
+
+primeiro vai em settings.py que esta de pasta meuprojeto e depois entre na lista installed_apps e coloque o nome do seu app, depois vai dentro da pasta meuapp e crie um arquivo urls.py e e adciona esse comando.
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('index/', views.home, name='home'),
+]
+
+para poder indicar o caminho para a view abrir no navegador, na view é onde vai ser feita toda a logica de programação e onde vai ter as funções. logo após crie uma pasta chamanda templates la vai estar a parte visual do app tipo o site como boa pratica de programação e bom fazer uma pasta dentro de templetes com o nome do app e la você coloca o seu arquivo html.
+
+na url que esta na pasta meuprojeto coloca esses caminhos 
+
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('meuapp/', include('meuapp.urls')),
+]
+
+
+
+desafio fabrica de software
+
+
+
+
